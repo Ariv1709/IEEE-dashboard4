@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>RF Monitor</title>
+	<link rel="stylesheet" href="styles.css" />
+	<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+	<div class="layout">
+		<aside class="sidebar">
+			<div class="brand">RF Monitor</div>
+			<nav>
+				<button class="nav-btn active" data-target="live">Live Feed</button>
+				<button class="nav-btn" data-target="graphs">Real-Time Graphs</button>
+				<button class="nav-btn" data-target="csv">CSV Upload</button>
+				<button class="nav-btn" data-target="test">Model Testing</button>
+				<button class="nav-btn" data-target="control">Control Panel</button>
+			</nav>
+		</aside>
+		<main class="content">
+			<section id="live" class="page visible">
+				<h1>Live Feed</h1>
+				<div class="card">
+					<div class="row between">
+						<div>
+							<strong>Status:</strong> <span id="status-dot" class="dot"></span>
+							<span id="status-text">Disconnected</span>
+						</div>
+						<div>
+							<label>Refresh interval:
+								<input id="refreshRange" type="range" min="1" max="30" value="5" />
+								<span id="refreshValue">5s</span>
+							</label>
+						</div>
+					</div>
+				</div>
+				<div class="card">
+					<h2>Packet Data</h2>
+					<div class="table-wrapper">
+						<table>
+							<thead>
+								<tr>
+									<th>Timestamp</th><th>Source ID</th><th>RSSI (dBm)</th>
+									<th>Payload</th><th>Pkt Count</th><th>CRC</th><th>Label</th>
+								</tr>
+							</thead>
+							<tbody id="tableBody"></tbody>
+						</table>
+					</div>
+					<div class="pagination">
+						<button id="prevPage">Prev</button>
+						<span id="pageInfo"></span>
+						<button id="nextPage">Next</button>
+					</div>
+				</div>
+			</section>
+
+			<section id="graphs" class="page">
+				<h1>Real-Time Graphs</h1>
+				<div class="card">
+					<label>Auto-refresh interval:
+						<input id="graphRefreshRange" type="range" min="1" max="30" value="5" />
+						<span id="graphRefreshValue">5s</span>
+					</label>
+				</div>
+				<div class="card">
+					<h2>Packet Rate</h2>
+					<canvas id="rateChart" height="100"></canvas>
+				</div>
+				<div class="card">
+					<h2>Average RSSI</h2>
+					<canvas id="rssiChart" height="100"></canvas>
+				</div>
+				<div class="card">
+					<h2>Label Distribution</h2>
+					<canvas id="labelChart" height="100"></canvas>
+				</div>
+			</section>
+
+			<section id="csv" class="page">
+				<h1>CSV Upload</h1>
+				<div class="card">
+					<form id="csvForm">
+						<input type="file" id="csvFile" accept=".csv" />
+					 </form>
+					<button id="uploadBtn">Upload</button>
+				</div>
+				<div class="card">
+					<h2>Preview (first 20 rows)</h2>
+					<pre id="csvPreview" class="pre"></pre>
+				</div>
+			</section>
+
+			<section id="test" class="page">
+				<h1>Model Testing</h1>
+				<div class="card">
+					<div id="testForm" class="grid two">
+						<!-- simple inputs for features -->
+					</div>
+					<button id="runModelBtn">Run Prediction</button>
+					<pre id="testResult" class="pre"></pre>
+				</div>
+			</section>
+
+			<section id="control" class="page">
+				<h1>Control Panel</h1>
+				<div class="card">
+					<button id="clearBtn">Clear Local Data</button>
+					<span id="lastUpdateText" class="muted"></span>
+				</div>
+			</section>
+		</main>
+	</div>
+	<script src="app.js"></script>
+</body>
+</html>
+
